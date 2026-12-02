@@ -1807,6 +1807,19 @@
     box-shadow: none !important;
   }
   .ignite-logo-section { overflow: clip; }
+
+  @media (max-width: 767px) {
+    .igniteppl-metric {
+      container-type: inline-size;
+      min-width: 0;
+      padding-inline: 4px;
+    }
+    .igniteppl-metric:not(:first-child) .igniteppl-metric-number {
+      /* Keep longer amounts inside the card without shrinking short stats. */
+      font-size: clamp(20px, 7vw, 34px);
+      font-size: clamp(20px, 25cqi, 34px);
+    }
+  }
 </style>
 
 
@@ -1870,7 +1883,7 @@
       </p>
 
       <div class="igniteppl-offer-box">
-        Packages start at 10 booked estimates.
+        Pay for the estimates you order.
         <strong>
           No monthly retainer. No advertising budget required.
         </strong>
