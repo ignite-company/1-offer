@@ -1951,6 +1951,7 @@
             id="ignite-main-video"
             class="ignite-video-main"
             autoplay
+            muted
             playsinline
             preload="auto"
             controls
@@ -1965,7 +1966,7 @@
             id="ignite-video-sound-overlay"
             class="ignite-video-sound-overlay"
             type="button"
-            aria-label="Turn video sound on"
+            aria-label="Restart video with sound"
           >
             <span class="ignite-video-sound-box">
               <span class="ignite-video-sound-icon">🔊</span>
@@ -1975,7 +1976,7 @@
               </span>
 
               <span class="ignite-video-sound-copy">
-                Tap to turn the sound on
+                Tap to restart with sound
               </span>
             </span>
           </button>
@@ -2661,7 +2662,7 @@
       }
 
       mainVideo.volume = 1;
-      mainVideo.muted = false;
+      mainVideo.muted = true;
 
       if (backgroundVideo) {
         backgroundVideo.muted = true;
@@ -2696,44 +2697,20 @@
         }
       }
 
-      function tryAutoplay() {
-        mainVideo.muted = false;
+      showOverlay();
+      mainVideo.play().catch(function () {});
+
+      soundOverlay.addEventListener("click", function () {
+        mainVideo.currentTime = 0;
+        if (backgroundVideo) {
+          backgroundVideo.currentTime = 0;
+        }
         mainVideo.volume = 1;
+        mainVideo.muted = false;
 
-        const playAttempt =
-          mainVideo.play();
-
-        if (
-          playAttempt &&
-          typeof playAttempt.then === "function"
-        ) {
-          playAttempt
-            .then(hideOverlay)
-            .catch(function () {
-              mainVideo.muted = true;
-
-              mainVideo
-                .play()
-                .catch(function () {});
-
-              showOverlay();
-            });
-        }
-      }
-
-      soundOverlay.addEventListener(
-        "click",
-        function () {
-          mainVideo.muted = false;
-          mainVideo.volume = 1;
-
-          mainVideo
-            .play()
-            .catch(function () {});
-
-          hideOverlay();
-        }
-      );
+        // Start playback inside the user's click so mobile browsers allow sound.
+        mainVideo.play().then(hideOverlay).catch(showOverlay);
+      });
 
       mainVideo.addEventListener(
         "play",
@@ -2767,17 +2744,6 @@
         syncBackground
       );
 
-      mainVideo.addEventListener(
-        "loadedmetadata",
-        tryAutoplay,
-        { once: true }
-      );
-
-      setTimeout(function () {
-        if (mainVideo.paused) {
-          tryAutoplay();
-        }
-      }, 500);
     }
 
     if (document.readyState === "loading") {
