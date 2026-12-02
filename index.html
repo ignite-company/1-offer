@@ -9,7 +9,6 @@
 <link rel="stylesheet" href="/leadconnector-base.css">
 </head>
 <body>
-<div id="preview-container" class="preview-container hl_page-preview--content"><div><div id="section-VC_inbCWH1" data-animation-class data-entrance-clip="1" style="" class="fullSection c-section c-wrapper section-VC_inbCWH1"><div class="inner"><div id="row-lcK5XrM_hA" data-animation-class data-entrance-clip="1" style="" class="row-align-center c-row c-wrapper row-lcK5XrM_hA"><div class="inner"><div id="col-46OoQnTTIi" data-animation-class data-entrance-clip="1" style="" class="c-column c-wrapper col-46OoQnTTIi"><div class="vertical inner"><div id="custom-code-D-GCOil3wg" data-animation-class style="" class="c-custom-code c-wrapper custom-code-D-GCOil3wg"><div id="custom-code-D-GCOil3wg__custom-code" class="custom-code-container ccustom-code-D-GCOil3wg">
 <!-- IGNITE EPOXY FLOORING PAY-PER-LEAD FUNNEL -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +40,7 @@
     min-height: 100%;
     margin: 0 !important;
     padding: 0 !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     background: var(--ignite-black) !important;
   }
 
@@ -70,7 +69,7 @@
     max-width: 100%;
     min-width: 0;
     margin: 0;
-    overflow-x: hidden;
+    overflow-x: clip;
     background: var(--ignite-black);
     color: #ffffff;
     font-family: "Inter", Arial, sans-serif;
@@ -1792,6 +1791,22 @@
       animation: none !important;
     }
   }
+
+  /* One page scroll and a single canvas behind every section. */
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+  .igniteppl-page > section,
+  .igniteppl-page > footer,
+  .igniteppl-page > section > .igniteppl-container,
+  .igniteppl-page > section > .ignite-request-inner,
+  .igniteppl-page > section > .ignite-logo-inner,
+  .igniteppl-page > section > .ignite-faq-inner,
+  .igniteppl-page > section > .ignite-scarcity-inner {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .ignite-logo-section { overflow: clip; }
 </style>
 
 
@@ -3150,6 +3165,6 @@
   data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
   data-widget-id="6a3082ab612788283cd3e33a">
 </script>
-</div></div></div></div></div></div></div></div></div></div>
+
 </body>
 </html>
