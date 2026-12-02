@@ -19,10 +19,7 @@
   rel="stylesheet"
 >
 
-<link
-  href="https://assets.calendly.com/assets/external/widget.css"
-  rel="stylesheet"
->
+
 
 <style>
   :root {
@@ -1868,6 +1865,15 @@
   .ignite-logo-section { padding-block: clamp(26px, 3.2vw, 40px) clamp(18px, 2.2vw, 30px); }
   .ignite-faq-section { padding-block: clamp(14px, 1.8vw, 25px) clamp(27px, 3.4vw, 42px); }
   .ignite-scarcity-section { padding-top: clamp(28px, 3.4vw, 44px); }
+
+  .igniteppl-page :is(.igniteppl-button, .ignite-request-button, .ignite-scarcity-button) {
+    text-decoration: none;
+    text-align: center;
+  }
+  .igniteppl-page :is(.igniteppl-button, .ignite-request-button, .ignite-scarcity-button):focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
 </style>
 
 
@@ -2058,13 +2064,12 @@
 
 
       <div class="igniteppl-cta-area">
-        <button
-          type="button"
+        <a
           class="igniteppl-button"
-          onclick="return openIgniteCalendly();"
+          href="https://api.leadconnectorhq.com/widget/booking/SmqZP8xY90P4YKenFu50"
         >
           See If Your Territory Is Available →
-        </button>
+        </a>
 
         <p class="igniteppl-microcopy">
           Free · 30 Minutes · No Card Required
@@ -2154,14 +2159,13 @@
             <span class="ignite-request-caret"></span>
           </div>
 
-          <button
-            type="button"
+          <a
             class="ignite-request-button"
             aria-label="Check your territory"
-            onclick="return openIgniteCalendly();"
+            href="https://api.leadconnectorhq.com/widget/booking/SmqZP8xY90P4YKenFu50"
           >
             <span class="ignite-request-arrow"></span>
-          </button>
+          </a>
 
         </div>
       </div>
@@ -2541,13 +2545,12 @@
         <span>Let’s Check Your Territory.</span>
       </h3>
 
-      <button
-        type="button"
+      <a
         class="ignite-scarcity-button"
-        onclick="return openIgniteCalendly();"
+        href="https://api.leadconnectorhq.com/widget/booking/SmqZP8xY90P4YKenFu50"
       >
         Apply for Your Territory →
-      </button>
+      </a>
 
       <p class="ignite-scarcity-note">
         Free · 30 Minutes · No Card Required
@@ -2575,41 +2578,6 @@
   </footer>
 
 </div>
-
-
-<!-- CALENDLY -->
-
-<script
-  src="https://assets.calendly.com/assets/external/widget.js"
-  type="text/javascript"
-  async>
-</script>
-
-<script>
-  const IGNITE_CALENDLY_URL =
-    "https://calendly.com/contact-ignitellc/contractor-growth-call";
-
-  function openIgniteCalendly() {
-    if (
-      window.Calendly &&
-      typeof window.Calendly.initPopupWidget === "function"
-    ) {
-      window.Calendly.initPopupWidget({
-        url: IGNITE_CALENDLY_URL
-      });
-
-      return false;
-    }
-
-    window.open(
-      IGNITE_CALENDLY_URL,
-      "_blank",
-      "noopener,noreferrer"
-    );
-
-    return false;
-  }
-</script>
 
 
 <!-- DUPLICATE LOGOS -->
@@ -3136,52 +3104,6 @@
     } else {
       initializeTypewriter();
     }
-  })();
-</script>
-
-
-<!-- META LEAD TRACKING -->
-
-<script>
-  (function () {
-    let igniteCalendlyLeadRecorded = false;
-
-    window.addEventListener(
-      "message",
-      function (event) {
-        const eventCameFromCalendly =
-          event.origin === "https://calendly.com";
-
-        const bookingWasCompleted =
-          event.data &&
-          event.data.event ===
-            "calendly.event_scheduled";
-
-        if (
-          !eventCameFromCalendly ||
-          !bookingWasCompleted ||
-          igniteCalendlyLeadRecorded
-        ) {
-          return;
-        }
-
-        igniteCalendlyLeadRecorded = true;
-
-        if (typeof window.fbq === "function") {
-          window.fbq(
-            "track",
-            "Lead",
-            {
-              content_name:
-                "Calendly Appointment Booked",
-
-              content_category:
-                "Remodel Estimate Partner Application"
-            }
-          );
-        }
-      }
-    );
   })();
 </script>
 
